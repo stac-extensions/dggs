@@ -50,7 +50,7 @@
       "zone": {
         "type": "dggs",
         "reference_system": "https://www.opengis.net/def/dggrs/OGC/1.0/HEALPix",
-        "resolution": 8,
+        "dggs:refinement_level": 8,
         "values": [
           "44360",
           "44361",

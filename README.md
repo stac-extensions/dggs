@@ -152,13 +152,13 @@ SHOULD NOT be provided for DGGS data.
 
 The [Datacube Extension](https://github.com/stac-extensions/datacube) defines a dimension type `dggs`
 for data cubes with a dimension of DGGS zones.
-In such a dimension, the fields `reference_system` and `resolution` are equivalent to
-`dggs:dggrs` and `dggs:refinement_level`.
+In such a dimension, the field `reference_system` is equivalent to `dggs:dggrs`.
 Either or both of them MAY be provided in the dimension.
-If both are provided, they MUST describe the same DGGRS and refinement level,
+If both are provided, they MUST describe the same DGGRS,
 e.g. `reference_system` may contain the URI `https://www.opengis.net/def/dggrs/OGC/1.0/HEALPix`
 while `dggs:dggrs` contains the name `HEALPix`.
-The other fields of this extension (e.g. `dggs:indexing_scheme`) MAY be added to the dimension.
+The refinement level of the zone identifiers in the dimension SHOULD be provided in `dggs:refinement_level`.
+The other fields of this extension (e.g. `dggs:indexing_scheme`) MAY also be added to the dimension.
 Fields that are not provided in the dimension are inherited from the Asset or Item Properties that contain the data cube,
 following the usual STAC inheritance from the Item Properties to the Assets.
 
