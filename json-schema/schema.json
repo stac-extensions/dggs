@@ -133,14 +133,6 @@
         "dggs:indexing_scheme": {
           "type": "string",
           "minLength": 1
-        },
-        "dggs:zone_id": {
-          "type": "string",
-          "minLength": 1
-        },
-        "dggs:zone_level": {
-          "type": "integer",
-          "minimum": 0
         }
       },
       "patternProperties": {

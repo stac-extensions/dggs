@@ -44,8 +44,6 @@
     "datetime": "2024-06-15T10:15:59Z",
     "dggs:dggrs": "HEALPix",
     "dggs:indexing_scheme": "nested",
-    "dggs:zone_id": "11090",
-    "dggs:zone_level": 7,
     "proj:code": "EPSG:4326"
   },
   "links": [

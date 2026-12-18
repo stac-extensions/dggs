@@ -12,8 +12,8 @@ This document explains the DGGS Extension to the [SpatioTemporal Asset Catalog](
 A Discrete Global Grid System (DGGS) partitions the globe into a hierarchy of zones at successive refinement levels.
 Data that is organized in a DGGS is referenced by zone identifiers instead of coordinates in a
 coordinate reference system (CRS).
-This extension describes which Discrete Global Grid Reference System (DGGRS) the data is organized in,
-at which refinement level(s) the data is available, and optionally which zone a STAC entity covers.
+This extension describes which Discrete Global Grid Reference System (DGGRS) the data is organized in
+and at which refinement level(s) the data is available.
 This enables searching for DGGS data and gives clients the information they need to load and process the data.
 
 The terminology follows [OGC API - DGGS](https://docs.ogc.org/is/21-038r1/21-038r1.html) and
@@ -23,8 +23,7 @@ The fields are mostly aligned with the [DGGS convention for Zarr](https://github
 so that metadata can be mapped between STAC and the data files.
 
 - Examples:
-  - [Item example](examples/item.json): A STAC Item that covers a single HEALPix zone,
-    with one asset per refinement level
+  - [Item example](examples/item.json): A STAC Item with HEALPix data, with one asset per refinement level
   - [Collection example](examples/collection.json): A STAC Collection that contains Items as in the Item example
   - [Data cube example](examples/datacube.json): A STAC Item with a DGGS data cube based on HEALPix
 - [JSON Schema](json-schema/schema.json)
@@ -46,8 +45,6 @@ The fields in the table below can be used in these parts of STAC documents:
 | dggs:dggrs            | string  | Name of the [DGGRS](#dggsdggrs) that the data is organized in.                                                       |
 | dggs:refinement_level | integer | The [refinement level](#dggsrefinement_level) of the zones that the data values are provided for.                    |
 | dggs:indexing_scheme  | string  | The [indexing scheme](#dggsindexing_scheme) of the zone identifiers, if it differs from the definition of the DGGRS. |
-| dggs:zone_id          | string  | Identifier of the [zone](#dggszone_id-and-dggszone_level) that the Item or Asset covers spatially.                   |
-| dggs:zone_level       | integer | The refinement level of the zone in `dggs:zone_id`. RECOMMENDED if `dggs:zone_id` is given.                          |
 
 ### Additional Field Information
 
@@ -115,26 +112,11 @@ so the indexing scheme is needed to interpret the zone identifiers.
 The values SHOULD follow the [DGGS-specific parameters](https://github.com/zarr-conventions/dggs#dggs-specific-parameters)
 of the DGGS convention for Zarr, e.g. `nested`, `ring`, `zuniq` or `nuniq` for HEALPix.
 
-#### dggs:zone_id and dggs:zone_level
+### Zone identifiers
 
-If the data is split into files by zone (e.g. one Item per zone at a coarse refinement level),
-`dggs:zone_id` is the identifier of the zone that the Item or Asset covers spatially.
-`dggs:zone_level` is the refinement level of this zone.
-It SHOULD be provided because zone identifiers don't encode their refinement level in all DGGRS,
-e.g. in HEALPix with the `nested` indexing scheme.
-
-`dggs:zone_level` describes the spatial partitioning of the files,
-while `dggs:refinement_level` describes the resolution of the data values.
-For example, an Item with `dggs:zone_level` 7 and `dggs:refinement_level` 13 covers a single zone at level 7
-and contains the data values for all zones at level 13 within it.
-`dggs:zone_level` is always smaller than or equal to `dggs:refinement_level`.
-
-Zone identifiers MUST be provided as strings.
+Zone identifiers in STAC metadata (e.g. the `values` of a [data cube dimension](#data-cubes)) MUST be provided as strings.
 If the DGGRS or the indexing scheme (see `dggs:indexing_scheme`) defines textual zone identifiers, they MUST be used.
 Otherwise, the decimal representation of the integer zone identifiers MUST be used.
-
-The `geometry` and `bbox` of an Item SHOULD cover the zone and all data in the Item.
-Depending on the DGGRS, zones at finer refinement levels are not necessarily nested in the coarser zones (e.g. in ISEA3H).
 
 ### Reference system and ellipsoid
 
@@ -171,11 +153,10 @@ The following types should be used as applicable `rel` types in the
 [Link Object](https://github.com/radiantearth/stac-spec/tree/master/item-spec/item-spec.md#link-object).
 They are defined by OGC API - DGGS.
 
-| Type                                                       | Description                                                                            |
-| ---------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| <https://www.opengis.net/def/rel/ogc/1.0/dggrs-definition> | Points to the definition of the DGGRS.                                                 |
-| <https://www.opengis.net/def/rel/ogc/1.0/dggrs-list>       | Points to the list of DGGRS that the data is available in through an OGC API - DGGS.   |
-| <https://www.opengis.net/def/rel/ogc/1.0/dggrs-zone-data>  | Points to the data of the zone given in `dggs:zone_id`, provided by an OGC API - DGGS. |
+| Type                                                       | Description                                                                          |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| <https://www.opengis.net/def/rel/ogc/1.0/dggrs-definition> | Points to the definition of the DGGRS.                                               |
+| <https://www.opengis.net/def/rel/ogc/1.0/dggrs-list>       | Points to the list of DGGRS that the data is available in through an OGC API - DGGS. |
 
 ## Contributing
 

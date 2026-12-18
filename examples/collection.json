@@ -36,9 +36,6 @@
     "dggs:indexing_scheme": [
       "nested"
     ],
-    "dggs:zone_level": [
-      7
-    ],
     "dggs:refinement_level": {
       "minimum": 10,
       "maximum": 13
